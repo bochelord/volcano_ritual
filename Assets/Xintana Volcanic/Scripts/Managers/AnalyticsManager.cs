@@ -2,7 +2,6 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine.Analytics;
-using UnityEngine.Advertisements;
 
 public class AnalyticsManager : MonoBehaviour
 {
@@ -15,7 +14,7 @@ public class AnalyticsManager : MonoBehaviour
     {
         instance = this;
     }
-    
+
     /// <summary>
     /// Save the player score, number of fights and world reached.
     /// </summary>
@@ -86,6 +85,8 @@ public class AnalyticsManager : MonoBehaviour
     /// How many Ads has watched the player in 1 game run.
     /// </summary>
     /// <param name="value"></param>
+    // Method removed - ShowResult type no longer exists after removing Unity Ads
+    /*
     public void AdsViewed_Event(ShowResult value)
     {
         Analytics.CustomEvent("Ads_Viewed", new Dictionary<string, object>
@@ -94,6 +95,7 @@ public class AnalyticsManager : MonoBehaviour
 
         });
     }
+    */
 
     /// <summary>
     /// The total number of ads a player has watched since app installation to uninstall.
@@ -167,5 +169,5 @@ public class AnalyticsManager : MonoBehaviour
 
 
 
-    
+
 }

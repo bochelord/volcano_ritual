@@ -5,7 +5,8 @@ using UnityEngine.UI;
 using DG.Tweening;
 using UnityEngine.SceneManagement;
 
-public class Rad_GuiManager : MonoBehaviour {
+public class Rad_GuiManager : MonoBehaviour
+{
 
     [Header("Panels")]
     public GameObject scorePanel;
@@ -16,7 +17,7 @@ public class Rad_GuiManager : MonoBehaviour {
     [Header("Sliders")]
     public Slider experienceSlider;
     public Slider powerUpSlider;
-   // public Image powerUpFill;
+    // public Image powerUpFill;
     [Header("PlaceHolders")]
     public Transform midScreen;
     public Transform gemPosition;
@@ -30,7 +31,7 @@ public class Rad_GuiManager : MonoBehaviour {
     [Header("Icons")]
     public GameObject doubleScoreIcon;
     public GameObject extraLifeIcon;
-    [Header ("Score Panel")]
+    [Header("Score Panel")]
     public Text pScorePlayer;
     public Text highScorePlayer;
     public Text pWorldReached;
@@ -69,8 +70,7 @@ public class Rad_GuiManager : MonoBehaviour {
     public GameObject powerUpButtonParticleGemBreaker;
 
     private AnalyticsManager _analyticsManager;
-    private AdsManager _adsManager;
-    private SIS.ShopManager _shopManager;
+    // private SIS.ShopManager _shopManager; // SIS namespace removed
     private LevelManager _levelManager;
     private ScreenShot _screenshot;
     private PlayerManager _playerManager;
@@ -96,33 +96,32 @@ public class Rad_GuiManager : MonoBehaviour {
     private int _tempLevel;
     private float _attackValue;
     private float _hpValue;
-    private AndroidLeaderboard _leaderboardManager;
+    //private AndroidLeaderboard _leaderboardManager;
     private Coroutine gameOverPanelCoroutine;
 
     private void Awake()
     {
         _analyticsManager = FindObjectOfType<AnalyticsManager>();
         _levelManager = FindObjectOfType<LevelManager>();
-        _shopManager = FindObjectOfType<SIS.ShopManager>();
-        _adsManager = FindObjectOfType<AdsManager>();
+        // _shopManager = FindObjectOfType<SIS.ShopManager>(); // SIS namespace removed
         _screenshot = FindObjectOfType<ScreenShot>();
         _playerManager = FindObjectOfType<PlayerManager>();
         _audioManager = FindObjectOfType<AudioManager>();
-        _leaderboardManager = FindObjectOfType<AndroidLeaderboard>();
+        //_leaderboardManager = FindObjectOfType<AndroidLeaderboard>();
         _combinationManager = FindObjectOfType<CombinationManager>();
     }
 
     private void Start()
     {
 
-         _tempLevel = _playerManager.level; //conflicts with timing
+        _tempLevel = _playerManager.level; //conflicts with timing
         float _tempExp = Rad_SaveManager.profile.experience;
         AddExperienceToSlider(_tempExp);
-        if(Rad_SaveManager.profile.weaponEquipped != WeaponType.red)
+        if (Rad_SaveManager.profile.weaponEquipped != WeaponType.red)
         {
             powerUpSlider.transform.parent.gameObject.SetActive(true);
         }
-       UpdatePowerUpColorSlider();
+        UpdatePowerUpColorSlider();
     }
     private void Update()
     {
@@ -142,7 +141,7 @@ public class Rad_GuiManager : MonoBehaviour {
         {
             _timerPowerUp -= (Time.deltaTime / _powerUpTime);
             powerUpSlider.value = _timerPowerUp;
-            if(_timerPowerUp <= 0)
+            if (_timerPowerUp <= 0)
             {
                 _playerManager.StopPowerUp();
                 _powerUpOn = false;
@@ -167,7 +166,7 @@ public class Rad_GuiManager : MonoBehaviour {
 
 
 
-        if(scoreText && _updateScore)
+        if (scoreText && _updateScore)
         {
             scoreText.text = _levelManager.GetPlayerScoreUI().ToString();
         }
@@ -178,7 +177,7 @@ public class Rad_GuiManager : MonoBehaviour {
             playerLevelText.text = _playerManager.level.ToString();
         }
 
-        if(enemyLevelText && _levelManager.enemyController)
+        if (enemyLevelText && _levelManager.enemyController)
         {
             enemyLevelText.text = _levelManager.enemyController.level.ToString();
         }
@@ -232,7 +231,8 @@ public class Rad_GuiManager : MonoBehaviour {
 
     public void UpdateIcons()
     {
-        if (SIS.DBManager.GetPurchase("si_x2") > 0)
+        // SIS namespace removed
+        if (false) // if (SIS.DBManager.GetPurchase("si_x2") > 0)
         {
             doubleScoreIcon.SetActive(true);
         }
@@ -241,7 +241,8 @@ public class Rad_GuiManager : MonoBehaviour {
             doubleScoreIcon.SetActive(false);
         }
 
-        if (SIS.DBManager.GetPurchase("si_1up") > 0)
+        // SIS namespace removed
+        if (false) // if (SIS.DBManager.GetPurchase("si_1up") > 0)
         {
             extraLifeIcon.SetActive(true);
         }
@@ -327,7 +328,7 @@ public class Rad_GuiManager : MonoBehaviour {
     //    //gmeOverPanel.transform.DOLocalMoveX(663f, 1f);
     //    mainMenuPanel.transform.localPosition = new Vector3(663f, 0, 0);
     //    mainMenuPanel.SetActive(false);
-        
+
     //}
     /// <summary>
     /// fill all the info needed in the Share Panel
@@ -337,7 +338,7 @@ public class Rad_GuiManager : MonoBehaviour {
         int _tempScore = (int)_levelManager.GetPlayerScore();
         scorePlayer.text = _tempScore.ToString();
         worldReached.text = I2.Loc.LocalizationManager.GetTranslation("World") + " " + _levelManager.GetCurrentWorldNumber().ToString();
-        fightsNumber.text = I2.Loc.LocalizationManager.GetTranslation("Fight") + " " + (_levelManager.GetTotalEnemyKilled()).ToString() ; // This is plus one cause the current fight that player lost also counts although he didn't kill the enemy...
+        fightsNumber.text = I2.Loc.LocalizationManager.GetTranslation("Fight") + " " + (_levelManager.GetTotalEnemyKilled()).ToString(); // This is plus one cause the current fight that player lost also counts although he didn't kill the enemy...
         levelPlayerText.text = I2.Loc.LocalizationManager.GetTranslation("LEVEL") + " " + _playerManager.level.ToString();
         screenshotImage.sprite = _screenshot.GetScreenshot();
 
@@ -357,7 +358,7 @@ public class Rad_GuiManager : MonoBehaviour {
         viewAdPanel.SetActive(false);
         Rad_SaveManager.profile.adsSkipped++;
         _levelManager.VanishPlayer();
-        StartCoroutine(FunctionLibrary.CallWithDelay(PlayerGameOverPanelOn,2f));
+        StartCoroutine(FunctionLibrary.CallWithDelay(PlayerGameOverPanelOn, 2f));
         _analyticsManager.ResurrectionAd_Event(false);
 
     }
@@ -365,10 +366,12 @@ public class Rad_GuiManager : MonoBehaviour {
     public void Button_ShowAdExtraLife()
     {
         timerCountdownAdOn = false;
-        _adsManager.ShowAdForExtraLife();
+        // Ads removed - show game over panel instead
+        StartCoroutine(FunctionLibrary.CallWithDelay(PlayerGameOverPanelOn, 2f));
     }
 
-    private IEnumerator refreshHighScore(int newHighScore) {
+    private IEnumerator refreshHighScore(int newHighScore)
+    {
         yield return new WaitForSeconds(0.60f);
         _pHighScore = 0;
         DOTween.To(() => _pHighScore, x => _pHighScore = x, newHighScore, 1f);
@@ -379,14 +382,15 @@ public class Rad_GuiManager : MonoBehaviour {
 
         _scorePanelOn = true;
         StartCoroutine(refreshHighScore(Rad_SaveManager.profile.highscore));
-        expScoreSlider.value = Rad_SaveManager.profile.experience / ((_playerManager.level + 1)*_playerManager.GetExperienceToLevelUp());
+        expScoreSlider.value = Rad_SaveManager.profile.experience / ((_playerManager.level + 1) * _playerManager.GetExperienceToLevelUp());
         _pScorePlayer = 0;
         x2Text.SetActive(false);
         scorePanel.transform.DOLocalMoveX(0f, 0.5f).SetEase(Ease.OutBack);
         yield return new WaitForSeconds(0.5f);
-        DOTween.To(() => _pScorePlayer, x => _pScorePlayer = x, (int)_levelManager.GetPlayerScore(), 0.5f).OnComplete(()=> 
+        DOTween.To(() => _pScorePlayer, x => _pScorePlayer = x, (int)_levelManager.GetPlayerScore(), 0.5f).OnComplete(() =>
         {
-            if (SIS.DBManager.GetPurchase("si_x2") > 0)
+            // SIS namespace removed
+            if (false) // if (SIS.DBManager.GetPurchase("si_x2") > 0)
             {
                 //Rad_SaveManager.profile.doubleScorePurchased--;
                 //if(Rad_SaveManager.profile.doubleScorePurchased <= 0)
@@ -403,12 +407,12 @@ public class Rad_GuiManager : MonoBehaviour {
         });
 
         yield return new WaitForSeconds(1f);
-        if(Rad_SaveManager.profile.highscore< _levelManager.GetPlayerScore())
+        if (Rad_SaveManager.profile.highscore < _levelManager.GetPlayerScore())
         {
             Rad_SaveManager.profile.highscore = (int)_levelManager.GetPlayerScore();
             Rad_SaveManager.SaveData();
 
-            _leaderboardManager.OnAddScoreToLeaderBorad();
+            //_leaderboardManager.OnAddScoreToLeaderBorad();
 
             GameObject clone_HighScoreFxPrefab;
             clone_HighScoreFxPrefab = Instantiate(HighScoreFxPrefab);
@@ -416,9 +420,9 @@ public class Rad_GuiManager : MonoBehaviour {
             clone_HighScoreFxPrefab.transform.position = highScorePlayer.transform.position;
             StartCoroutine(refreshHighScore(Rad_SaveManager.profile.highscore));
         }
-        DOTween.To(() => _pWorldReached, x => _pWorldReached = x, _levelManager.GetCurrentWorldNumber(), 0.5f).OnComplete(()=> 
+        DOTween.To(() => _pWorldReached, x => _pWorldReached = x, _levelManager.GetCurrentWorldNumber(), 0.5f).OnComplete(() =>
         {
-            DOTween.To(() => _pFightsNumber, x => _pFightsNumber = x, _levelManager.GetTotalEnemyKilled() , 0.5f).OnComplete(()=> 
+            DOTween.To(() => _pFightsNumber, x => _pFightsNumber = x, _levelManager.GetTotalEnemyKilled(), 0.5f).OnComplete(() =>
             {
                 UpdateExperience();
             });
@@ -427,9 +431,9 @@ public class Rad_GuiManager : MonoBehaviour {
 
     private void UpdateExperience()
     {
-        if(_playerManager.GetTotalExpPerGame() + Rad_SaveManager.profile.experience >= _playerManager.GetExperienceToLevelUp())
+        if (_playerManager.GetTotalExpPerGame() + Rad_SaveManager.profile.experience >= _playerManager.GetExperienceToLevelUp())
         {
-            DOTween.To(() => expScoreSlider.value, x => expScoreSlider.value = x, 1 , 0.51f).OnComplete(() =>
+            DOTween.To(() => expScoreSlider.value, x => expScoreSlider.value = x, 1, 0.51f).OnComplete(() =>
             {
                 DOTween.To(() => expScoreSlider.value, x => expScoreSlider.value = x, 0, 0f).OnComplete(() =>
                 {
@@ -438,10 +442,11 @@ public class Rad_GuiManager : MonoBehaviour {
                     _playerManager.LevelUpAndUpdateExperience();
                     IncreaseStatsValue();
                     StartCoroutine(FunctionLibrary.CallWithDelay(UpdateExperience, 0.5f));
-                });   
+                });
             });
 
-        }else if (!_playerManager.GetExperienceAddedFromProfile())
+        }
+        else if (!_playerManager.GetExperienceAddedFromProfile())
         {
             float _tempValue = (_playerManager.GetTotalExpPerGame() + Rad_SaveManager.profile.experience) / _playerManager.GetExperienceToLevelUp();
             DOTween.To(() => expScoreSlider.value, x => expScoreSlider.value = x, _tempValue, 0.5f);
@@ -467,7 +472,7 @@ public class Rad_GuiManager : MonoBehaviour {
         closeButton.gameObject.SetActive(true);
         shareButton.SetActive(true);
         shareText.DOKill();
-        shareText.DOFade(0, 1f).OnComplete(() => 
+        shareText.DOFade(0, 1f).OnComplete(() =>
         {
             shareText.DORestart();
         });
@@ -538,7 +543,7 @@ public class Rad_GuiManager : MonoBehaviour {
         _timerCountdown = 5;
         ContinueNoAdPanel.transform.DOLocalMoveY(1000f, 1f).SetEase(Ease.OutBack).OnComplete(() =>
         {
-            
+
             ContinueNoAdPanel.SetActive(false);
             _levelManager.ContinueGame();
         });
@@ -589,7 +594,7 @@ public class Rad_GuiManager : MonoBehaviour {
         //        PowerUpSliderBrightness();
         //    });
         //});
-        powerUpSlider.transform.parent.transform.DOPunchScale(new Vector3(0.05f, 0.05f, 0.05f),1,4,0.4f).OnComplete(() => 
+        powerUpSlider.transform.parent.transform.DOPunchScale(new Vector3(0.05f, 0.05f, 0.05f), 1, 4, 0.4f).OnComplete(() =>
         {
             powerUpButton.transform.DOPunchScale(new Vector3(0.1f, 0.1f, 0.1f), 1, 2, 0.4f);
             powerUpSlider.transform.parent.transform.DORestart();
@@ -608,7 +613,7 @@ public class Rad_GuiManager : MonoBehaviour {
     }
     public void Button_PowerUp()
     {
-        if(_levelManager.state == GameState.Running)
+        if (_levelManager.state == GameState.Running)
         {
             _playerManager.StartPowerUp();
             powerUpSlider.fillRect.GetComponent<Image>().color = new Color(0, 0, 255);
@@ -619,7 +624,7 @@ public class Rad_GuiManager : MonoBehaviour {
     }
     void ShowPowerUpButton()
     {
-        powerUpButton.transform.DOLocalMoveX(190,2).SetEase(Ease.OutBack);
+        powerUpButton.transform.DOLocalMoveX(190, 2).SetEase(Ease.OutBack);
         powerUpButton.transform.DOScale(2, 2);
     }
     public void HidePowerUpButton()
@@ -702,7 +707,7 @@ public class Rad_GuiManager : MonoBehaviour {
     /// set reward to panel and move it
     /// </summary>
     /// <param name="_reward">reward to show</param>
-    public void SetKogiRewardPanel(string _reward,Sprite _sprite)
+    public void SetKogiRewardPanel(string _reward, Sprite _sprite)
     {
         rewardText.text = _reward;
         rewardImage.sprite = _sprite;
@@ -713,10 +718,10 @@ public class Rad_GuiManager : MonoBehaviour {
     {
         rewardPanel.transform.DOLocalMoveY(0f, 1f).SetEase(Ease.OutBack);
         yield return new WaitForSeconds(_time);
-        rewardPanel.transform.DOLocalMoveY(1000f, 1f).SetEase(Ease.OutBack).OnComplete(()=> 
+        rewardPanel.transform.DOLocalMoveY(1000f, 1f).SetEase(Ease.OutBack).OnComplete(() =>
         {
             _levelManager.state = GameState.Running;
             _combinationManager.CombinationButtons(true);
         });
-     }
+    }
 }

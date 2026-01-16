@@ -5,8 +5,9 @@ using UnityEngine.UI;
 using DG.Tweening;
 using I2.Loc;
 
-public enum RouletteState { READY, SPIN, WAITING}
-public class ChestRoulette : MonoBehaviour {
+public enum RouletteState { READY, SPIN, WAITING }
+public class ChestRoulette : MonoBehaviour
+{
 
     public RouletteState state = RouletteState.READY;
     public Sprite[] available_chest_contents;
@@ -45,7 +46,7 @@ public class ChestRoulette : MonoBehaviour {
     public GameObject pricePanel;
     public GameObject doublePricePanel;
     public GameObject startRoulettePanel;
-    
+
     private MainMenuManager _menuManager;
     private ParticlePooler _particlePooler;
     private CoinsPooler _coinsPooler;
@@ -65,26 +66,24 @@ public class ChestRoulette : MonoBehaviour {
 
     private float _prizeSpawnTime = 0;
     private AnalyticsManager _analyticsManager;
-    private AdsManager _adsManager;
 
     private Coroutine doublePricePanelCoroutine;
     // Use this for initialization
-    void Start ()
+    void Start()
     {
 
-        
+
         _menuManager = FindObjectOfType<MainMenuManager>();
         _particlePooler = FindObjectOfType<ParticlePooler>();
         _coinsPooler = FindObjectOfType<CoinsPooler>();
         _analyticsManager = FindObjectOfType<AnalyticsManager>();
-        _adsManager = FindObjectOfType<AdsManager>();
     }
-	
+
     void Update()
     {
         if (_doublePrize && prizeType.categoryType == PrizeType.COINS)
         {
-            prizeText.text = _pDoublePrize.ToString() + " " + I2.Loc.ScriptLocalization.Get("GOLD") + " !!";   
+            prizeText.text = _pDoublePrize.ToString() + " " + I2.Loc.ScriptLocalization.Get("GOLD") + " !!";
         }
         else if (_doublePrize && prizeType.categoryType == PrizeType.GEMS)
         {
@@ -143,10 +142,10 @@ public class ChestRoulette : MonoBehaviour {
     /// <param name="position">position where coin wll be spawned</param>
     public void SpawnCoinAndMoveItToEndPosition()
     {
-        GameObject obj =_coinsPooler.GetPooledCoin();
+        GameObject obj = _coinsPooler.GetPooledCoin();
         obj.transform.position = coinsImage.transform.position;
         obj.SetActive(true);
-        obj.transform.DOMove(coinsEndPosition.position, 15f, false).SetSpeedBased().OnComplete(() => 
+        obj.transform.DOMove(coinsEndPosition.position, 15f, false).SetSpeedBased().OnComplete(() =>
         {
             AudioManager.Instance.Play_CoinCollect();
             SpawnCoinCollectedParticle(obj.transform.position);
@@ -286,14 +285,16 @@ public class ChestRoulette : MonoBehaviour {
     {
         if (prizeType.categoryType == PrizeType.COINS)
         {
-            SIS.DBManager.IncreaseFunds("coins", prizeAmount);
+            // SIS namespace removed
+            // SIS.DBManager.IncreaseFunds("coins", prizeAmount);
         }
         else if (prizeType.categoryType == PrizeType.GEMS)
         {
             Rad_SaveManager.profile.gems += prizeAmount;
-            SIS.DBManager.IncreaseFunds("gems", prizeAmount);
+            // SIS namespace removed
+            // SIS.DBManager.IncreaseFunds("gems", prizeAmount);
         }
-        else if(prizeType.categoryType == PrizeType.SHELLS)
+        else if (prizeType.categoryType == PrizeType.SHELLS)
         {
             Rad_SaveManager.profile.shells += prizeAmount;
         }
@@ -363,11 +364,13 @@ public class ChestRoulette : MonoBehaviour {
         switch (prizeType.categoryType)
         {
             case PrizeType.COINS:
-                SIS.DBManager.IncreaseFunds("coins", prizeAmount);
+                // SIS namespace removed
+                // SIS.DBManager.IncreaseFunds("coins", prizeAmount);
                 break;
             case PrizeType.GEMS:
                 Rad_SaveManager.profile.gems += prizeAmount;
-                SIS.DBManager.IncreaseFunds("gems", prizeAmount);
+                // SIS namespace removed
+                // SIS.DBManager.IncreaseFunds("gems", prizeAmount);
                 break;
             case PrizeType.SHELLS:
                 Rad_SaveManager.profile.shells += prizeAmount;
@@ -376,51 +379,55 @@ public class ChestRoulette : MonoBehaviour {
                 switch (prizeType.weaponType)
                 {
                     case WeaponType.black:
-                        if (!SIS.DBManager.isPurchased("si_blacksword"))
+                        // SIS namespace removed
+                        if (false) // if (!SIS.DBManager.isPurchased("si_blacksword"))
                         {
-                            SIS.DBManager.IncreasePurchase("si_blacksword", 1);
+                            // SIS.DBManager.IncreasePurchase("si_blacksword", 1);
                         }
                         else
                         {
-                            SIS.DBManager.IncreaseFunds("coins", 1750);
+                            // SIS.DBManager.IncreaseFunds("coins", 1750);
                         }
-                        
+
                         //SIS.DBManager.IncreasePurchase("si_blacksword_gems", 1);
                         break;
                     case WeaponType.blue:
-                        if (!SIS.DBManager.isPurchased("si_bluesword"))
+                        // SIS namespace removed
+                        if (false) // if (!SIS.DBManager.isPurchased("si_bluesword"))
                         {
-                            SIS.DBManager.IncreasePurchase("si_bluesword", 1);
+                            // SIS.DBManager.IncreasePurchase("si_bluesword", 1);
                         }
                         else
                         {
-                            SIS.DBManager.IncreaseFunds("coins", 3750);
+                            // SIS.DBManager.IncreaseFunds("coins", 3750);
                         }
-                            
+
                         //SIS.DBManager.IncreasePurchase("si_bluesword_gems", 1);
                         break;
                     case WeaponType.green:
-                        if (!SIS.DBManager.isPurchased("si_greensword"))
+                        // SIS namespace removed
+                        if (false) // if (!SIS.DBManager.isPurchased("si_greensword"))
                         {
-                            SIS.DBManager.IncreasePurchase("si_greensword", 1);
+                            // SIS.DBManager.IncreasePurchase("si_greensword", 1);
                         }
                         else
                         {
-                            SIS.DBManager.IncreaseFunds("coins", 1250);
+                            // SIS.DBManager.IncreaseFunds("coins", 1250);
                         }
-                            
+
                         //SIS.DBManager.IncreasePurchase("si_greensword_gems", 1);
                         break;
                     case WeaponType.yellow:
-                        if (!SIS.DBManager.isPurchased("si_yellowsword"))
+                        // SIS namespace removed
+                        if (false) // if (!SIS.DBManager.isPurchased("si_yellowsword"))
                         {
-                            SIS.DBManager.IncreasePurchase("si_yellowsword", 1);
+                            // SIS.DBManager.IncreasePurchase("si_yellowsword", 1);
                         }
                         else
                         {
-                            SIS.DBManager.IncreaseFunds("coins", 2500);
+                            // SIS.DBManager.IncreaseFunds("coins", 2500);
                         }
-                            
+
                         //SIS.DBManager.IncreasePurchase("si_yellowword_gems", 1);
                         break;
                 }
@@ -475,7 +482,8 @@ public class ChestRoulette : MonoBehaviour {
     }
     public void Button_DoublePrize()
     {
-        _adsManager.ShowAdForDoublePrize();
+        // Ads removed - just apply double prize directly
+        DoublePrize();
     }
     public void DoublePrize()
     {
@@ -616,7 +624,7 @@ public class ChestRoulette : MonoBehaviour {
         int randomCHest = Random.Range(0, 1);
         Rad_Chest tempChest = _chest;
 
-        if(_chest.prize == chests[0].prize)
+        if (_chest.prize == chests[0].prize)
         {
             switch (randomCHest)
             {

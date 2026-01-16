@@ -27,9 +27,9 @@ public class InputState : MonoBehaviour {
 	}
 
 	void FixedUpdate(){
-		absVelX = Mathf.Abs (body2d.velocity.x);
-		absVelY = Mathf.Abs (body2d.velocity.y);
-        vSpeed = body2d.velocity.y;
+		absVelX = Mathf.Abs (body2d.linearVelocity.x);
+		absVelY = Mathf.Abs (body2d.linearVelocity.y);
+        vSpeed = body2d.linearVelocity.y;
         //Debug.Log(vSpeed);
 	}
 

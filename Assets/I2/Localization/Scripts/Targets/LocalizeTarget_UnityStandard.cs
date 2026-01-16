@@ -3,10 +3,12 @@
 
 namespace I2.Loc
 {
-    #if UNITY_EDITOR
+#if UNITY_EDITOR
     [UnityEditor.InitializeOnLoad]
 #endif
 
+    // Commented out - GUITexture is obsolete and removed in newer Unity versions
+    /*
     public class LocalizeTarget_UnityStd_Texture : LocalizeTarget<GUITexture>
     {
         static LocalizeTarget_UnityStd_Texture() { AutoRegister(); }
@@ -42,10 +44,7 @@ namespace I2.Loc
             //	Resources.UnloadAsset(Old);
         }
     }
-
-    #if UNITY_EDITOR
-    [UnityEditor.InitializeOnLoad]
-#endif
+    */
 
     public class LocalizeTarget_UnityStd_AudioSource : LocalizeTarget<AudioSource>
     {
@@ -62,7 +61,7 @@ namespace I2.Loc
         public override bool AllowMainTermToBeRTL() { return false; }
         public override bool AllowSecondTermToBeRTL() { return false; }
 
-        public override void GetFinalTerms ( Localize cmp, string Main, string Secondary, out string primaryTerm, out string secondaryTerm)
+        public override void GetFinalTerms(Localize cmp, string Main, string Secondary, out string primaryTerm, out string secondaryTerm)
         {
             var mTarget = GetTarget(cmp);
             primaryTerm = mTarget.clip ? mTarget.clip.name : string.Empty;
@@ -88,7 +87,7 @@ namespace I2.Loc
         }
     }
 
-    #if UNITY_EDITOR
+#if UNITY_EDITOR
     [UnityEditor.InitializeOnLoad]
 #endif
 
@@ -107,7 +106,7 @@ namespace I2.Loc
         public override bool AllowMainTermToBeRTL() { return false; }
         public override bool AllowSecondTermToBeRTL() { return false; }
 
-        public override void GetFinalTerms ( Localize cmp, string Main, string Secondary, out string primaryTerm, out string secondaryTerm)
+        public override void GetFinalTerms(Localize cmp, string Main, string Secondary, out string primaryTerm, out string secondaryTerm)
         {
             var mTarget = GetTarget(cmp);
             primaryTerm = mTarget.sprite != null ? mTarget.sprite.name : string.Empty;
@@ -127,7 +126,7 @@ namespace I2.Loc
         }
     }
 
-    #if UNITY_EDITOR
+#if UNITY_EDITOR
     [UnityEditor.InitializeOnLoad]
 #endif
 
@@ -160,7 +159,7 @@ namespace I2.Loc
             return true;
         }
 
-        public override void GetFinalTerms ( Localize cmp, string Main, string Secondary, out string primaryTerm, out string secondaryTerm)
+        public override void GetFinalTerms(Localize cmp, string Main, string Secondary, out string primaryTerm, out string secondaryTerm)
         {
             var mTarget = GetTarget(cmp);
             primaryTerm = mTarget.name;
@@ -188,16 +187,16 @@ namespace I2.Loc
             for (int i = locTr.childCount - 1; i >= 0; --i)
             {
                 var child = locTr.GetChild(i);
-                if (child!=mNew)
+                if (child != mNew)
                 {
-                    #if UNITY_EDITOR
+#if UNITY_EDITOR
                         if (Application.isPlaying)
                             Object.Destroy(child.gameObject);
                         else
                             Object.DestroyImmediate(child.gameObject);
-                    #else
-				        Object.Destroy (child.gameObject);
-                    #endif
+#else
+                    Object.Destroy(child.gameObject);
+#endif
                 }
 
             }
@@ -292,6 +291,8 @@ namespace I2.Loc
         }
     }
 
+    // Commented out - GUIText is obsolete and removed in newer Unity versions
+    /*
 #if UNITY_EDITOR
     [UnityEditor.InitializeOnLoad]
 #endif
@@ -308,7 +309,7 @@ namespace I2.Loc
         public TextAlignment mAlignment_LTR = TextAlignment.Left;
         public bool mAlignmentWasRTL;
         public bool mInitializeAlignment = true;
-        
+
         public override string GetName() { return "GUIText"; }
         public override eTermType GetPrimaryTermType(Localize cmp) { return eTermType.Text; }
         public override eTermType GetSecondaryTermType(Localize cmp) { return eTermType.Font; }
@@ -316,7 +317,7 @@ namespace I2.Loc
         public override bool AllowMainTermToBeRTL() { return true; }
         public override bool AllowSecondTermToBeRTL() { return false; }
 
-        public override void GetFinalTerms ( Localize cmp, string Main, string Secondary, out string primaryTerm, out string secondaryTerm)
+        public override void GetFinalTerms(Localize cmp, string Main, string Secondary, out string primaryTerm, out string secondaryTerm)
         {
             var mTarget = GetTarget(cmp);
             primaryTerm = mTarget.text;
@@ -354,8 +355,9 @@ namespace I2.Loc
             }
         }
     }
+    */
 
-    #if UNITY_EDITOR
+#if UNITY_EDITOR
     [UnityEditor.InitializeOnLoad]
 #endif
 
@@ -379,7 +381,7 @@ namespace I2.Loc
         public override bool AllowMainTermToBeRTL() { return true; }
         public override bool AllowSecondTermToBeRTL() { return false; }
 
-        public override void GetFinalTerms ( Localize cmp, string Main, string Secondary, out string primaryTerm, out string secondaryTerm)
+        public override void GetFinalTerms(Localize cmp, string Main, string Secondary, out string primaryTerm, out string secondaryTerm)
         {
             var mTarget = GetTarget(cmp);
             primaryTerm = mTarget.text;

@@ -5,7 +5,8 @@ using UnityEngine.UI;
 using DG.Tweening;
 using UnityEngine.SceneManagement;
 
-public class MainMenuManager : MonoBehaviour {
+public class MainMenuManager : MonoBehaviour
+{
 
     [Header("Panels")]
     public GameObject roulettePanel;
@@ -34,7 +35,6 @@ public class MainMenuManager : MonoBehaviour {
 
     private ChestRoulette _chestManager;
     private AnalyticsManager _analyticsManager;
-    private AdsManager _adsManager;
     private PlayerManager _playerManager;
     private TutorialManager _tutorialManager;
     private XintanaProfile xintanaProfile;
@@ -42,7 +42,6 @@ public class MainMenuManager : MonoBehaviour {
     {
         _chestManager = FindObjectOfType<ChestRoulette>();
         _analyticsManager = FindObjectOfType<AnalyticsManager>();
-        _adsManager = FindObjectOfType<AdsManager>();
         _playerManager = FindObjectOfType<PlayerManager>();
         _tutorialManager = FindObjectOfType<TutorialManager>();
     }
@@ -51,20 +50,20 @@ public class MainMenuManager : MonoBehaviour {
         xintanaProfile = Rad_SaveManager.profile;
         CheckInventory();
         SetMainMenuStats();
-        if(!AudioManager.Instance.musicPlayer.isPlaying || AudioManager.Instance.musicPlayer.clip != AudioManager.Instance.musicMainMenu)
+        if (!AudioManager.Instance.musicPlayer.isPlaying || AudioManager.Instance.musicPlayer.clip != AudioManager.Instance.musicMainMenu)
         {
             AudioManager.Instance.PlayMainMenuMusic();
         }
-        
+
         // Starts Tutorial when first time played
-        if(xintanaProfile.firstTimePlayed)
+        if (xintanaProfile.firstTimePlayed)
         {
             //Debug.Log("Tutorial Starts in Main menu manager");
             _tutorialManager.StartTutorial();
         }
     }
     // Update is called once per frame
-    void Update ()
+    void Update()
     {
         if (_mainMenu)
         {
@@ -133,40 +132,46 @@ public class MainMenuManager : MonoBehaviour {
             switch (item)
             {
                 case InventorySlot.BlackWeapon:
-                    if (SIS.DBManager.GetPurchase("si_blacksword") > 0)
-                    {
-                        itemsImages[i].SetActive(true);
-                    }
+                    // SIS namespace removed
+                    // if (SIS.DBManager.GetPurchase("si_blacksword") > 0)
+                    // {
+                    //     itemsImages[i].SetActive(true);
+                    // }
                     break;
                 case InventorySlot.BlueWeapon:
-                    if (SIS.DBManager.GetPurchase("si_bluesword") > 0)
-                    {
-                        itemsImages[i].SetActive(true);
-                    }
+                    // SIS namespace removed
+                    // if (SIS.DBManager.GetPurchase("si_bluesword") > 0)
+                    // {
+                    //     itemsImages[i].SetActive(true);
+                    // }
                     break;
                 case InventorySlot.DoubleScore:
-                    if (SIS.DBManager.GetPurchase("si_x2") > 0)
-                    {
-                        itemsImages[i].SetActive(true);
-                    }
+                    // SIS namespace removed
+                    // if (SIS.DBManager.GetPurchase("si_x2") > 0)
+                    // {
+                    //     itemsImages[i].SetActive(true);
+                    // }
                     break;
                 case InventorySlot.EthernalGrattitude:
-                    if (SIS.DBManager.GetPurchase("si_supportdevs") > 0)
-                    {
-                        itemsImages[i].SetActive(true);
-                    }
+                    // SIS namespace removed
+                    // if (SIS.DBManager.GetPurchase("si_supportdevs") > 0)
+                    // {
+                    //     itemsImages[i].SetActive(true);
+                    // }
                     break;
                 case InventorySlot.ExtraLife:
-                    if(SIS.DBManager.GetPurchase("si_1up") > 0)
-                    {
-                        itemsImages[i].SetActive(true);
-                    }
+                    // SIS namespace removed
+                    // if (SIS.DBManager.GetPurchase("si_1up") > 0)
+                    // {
+                    //     itemsImages[i].SetActive(true);
+                    // }
                     break;
                 case InventorySlot.GreenWeapon:
-                    if (SIS.DBManager.GetPurchase("si_greensword") > 0)
-                    {
-                        itemsImages[i].SetActive(true);
-                    }
+                    // SIS namespace removed
+                    // if (SIS.DBManager.GetPurchase("si_greensword") > 0)
+                    // {
+                    //     itemsImages[i].SetActive(true);
+                    // }
                     break;
                 //case InventorySlot.NoAds:
                 //    if (SIS.DBManager.GetPurchase("si_noads") > 0)
@@ -175,10 +180,11 @@ public class MainMenuManager : MonoBehaviour {
                 //    }
                 //    break;
                 case InventorySlot.YellowWeapon:
-                    if (SIS.DBManager.GetPurchase("si_yellowsword") > 0)
-                    {
-                        itemsImages[i].SetActive(true);
-                    }
+                    // SIS namespace removed
+                    // if (SIS.DBManager.GetPurchase("si_yellowsword") > 0)
+                    // {
+                    //     itemsImages[i].SetActive(true);
+                    // }
                     break;
             }
         }
@@ -217,19 +223,16 @@ public class MainMenuManager : MonoBehaviour {
         {
             _chestManager.StartRoulettePanel();
         }
-        else if (!_adsManager.GetFreeShellAdViewed())
-        {
-            ShowFreeShellPanel();
-        }
         else
         {
+            // Ads removed - show no shells panel
             ShowNoShellsCoroutine(1.5f);
         }
 
     }
     public void Button_ShowFreeShellAd()
     {
-        _adsManager.ShowAddForFreeShell();
+        // Ads removed - this button should be disabled or removed
     }
 
 
@@ -247,13 +250,13 @@ public class MainMenuManager : MonoBehaviour {
     public void Button_CancelQuit()
     {
         quitPanel.transform.DOMoveY(100f, 0.4f).SetEase(Ease.OutBack).OnComplete(() => { quitPanel.SetActive(false); });
-      
-        
+
+
     }
 
     public void Button_Shop()
     {
-        if(_chestManager.state == RouletteState.READY)
+        if (_chestManager.state == RouletteState.READY)
         {
             //SceneManager.LoadScene("XintanaLegendsGo_Shop");
             AsyncLoadLevel.LoadScene("XintanaLegendsGo_Shop");

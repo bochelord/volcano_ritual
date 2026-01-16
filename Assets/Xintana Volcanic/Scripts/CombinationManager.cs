@@ -4,7 +4,8 @@ using System.Collections.Generic;
 using UnityEngine.UI;
 using DG.Tweening;
 
-public class CombinationManager : MonoBehaviour {
+public class CombinationManager : MonoBehaviour
+{
 
     // button at the bottom
     //  3 rounds
@@ -32,7 +33,7 @@ public class CombinationManager : MonoBehaviour {
     public GameObject powerUpButton;
 
     [HideInInspector]
-    public int combinationLength=1;                   //Combination length that the User will has to solve.
+    public int combinationLength = 1;                   //Combination length that the User will has to solve.
 
     public Text fightNumberValueText;
     public GameObject[] combinationArray;           //This is the Array with the GameObjects combination.
@@ -48,12 +49,11 @@ public class CombinationManager : MonoBehaviour {
     private float tempTimer;                        //Auxiliary variable to work with the Timer.
     private float kogiTimer;                        //
     private int currentCombinationPosition = 0;     //The combination position to check, by default 0.
-    private int minimCombinationLenght = 1;          
+    private int minimCombinationLenght = 1;
     private LevelManager levelManager;
     private PlayerManager _playerManager;
     private int _combinationFrecuency = 3;//bydefault
     public float original_timeToResolveCombination;
-    private AdsManager adManager;
     private Rad_GuiManager _guiManager;
     private Vector2 _initialButtonsPosition;
     private Coroutine _auraCoroutine;
@@ -64,24 +64,23 @@ public class CombinationManager : MonoBehaviour {
         levelManager = FindObjectOfType<LevelManager>();
         _playerManager = FindObjectOfType<PlayerManager>();
         original_timeToResolveCombination = timeToResolveCombination;
-        adManager = FindObjectOfType<AdsManager>();
         _guiManager = FindObjectOfType<Rad_GuiManager>();
         _initialButtonsPosition = combinationButtons.transform.localPosition;
         audio = AudioManager.Instance.fxPlayer;
     }
 
-    
-	void Start ()
+
+    void Start()
     {
         combinationArray = new GameObject[combinationLength];
         copyCombinationArray = new GameObject[combinationLength];
-        
+
         GenerateCombination();
         InstantiateGemsAndPlaceThem();
         tempTimer = timeToResolveCombination;
         EnableButtonsInteraction();
         //gameOn = true;
-	}
+    }
     public void ResetGame()
     {
         combinationArray = null;
@@ -121,9 +120,10 @@ public class CombinationManager : MonoBehaviour {
         EnableButtonsInteraction();
         gameOn = true;
     }
-	
-	// Update is called once per frame
-	void Update () {
+
+    // Update is called once per frame
+    void Update()
+    {
         if (gameOn)
         {
             UpdateTimer();
@@ -134,7 +134,7 @@ public class CombinationManager : MonoBehaviour {
         //    //Debug.Log("YOU WON");
         //    ResetTimer();
         //}
-	}
+    }
 
     /// <summary>
     /// called when player loses, it's possible that later will be removed
@@ -172,16 +172,16 @@ public class CombinationManager : MonoBehaviour {
     /// <summary>
     /// Generates a Random combination with a combinationLength.
     /// </summary>
-    public void GenerateCombination() 
+    public void GenerateCombination()
     {
         int tempValue = 0;
         for (int i = 0; i < combinationArray.Length; i++)
         {
-            tempValue = Random.Range(0, objectsCombinationPool.Length); 
+            tempValue = Random.Range(0, objectsCombinationPool.Length);
             combinationArray[i] = objectsCombinationPool[tempValue];
-            
+
         }
-        
+
     }
 
     public void ResetTimer()
@@ -205,23 +205,25 @@ public class CombinationManager : MonoBehaviour {
     {
         //if(combinationLength > 3)
         //{
-            minimCombinationLenght = newValue;
+        minimCombinationLenght = newValue;
         //}
 
     }
     /// <summary>
     /// Instantiate the gameobjects and place them in the middle top of the screen.
     /// </summary>
-    void InstantiateGemsAndPlaceThem(){
-        for (int i = combinationArray.Length-1; i > -1; i--){
+    void InstantiateGemsAndPlaceThem()
+    {
+        for (int i = combinationArray.Length - 1; i > -1; i--)
+        {
             GameObject buttonCloned = Instantiate(combinationArray[i]);
-            copyCombinationArray[i] = buttonCloned; 
+            copyCombinationArray[i] = buttonCloned;
             buttonCloned.GetComponent<ColorButtonData>().position = i;
             buttonCloned.transform.SetParent(combinationPanel.transform);
-            Vector3 scale =buttonCloned.transform.localScale;
+            Vector3 scale = buttonCloned.transform.localScale;
             //scale *= 0.75f;
             scale = new Vector3(15.0f, 15.0f, 15.0f);
-            buttonCloned.transform.localScale=scale;
+            buttonCloned.transform.localScale = scale;
         }
         //moveButtonsToCenter(0,0.5f);
         moveGemsTopToMiddle(0, 0.5f);
@@ -231,7 +233,7 @@ public class CombinationManager : MonoBehaviour {
     /// </summary>
     /// <param name="number">The position of the button you want to move.</param>
     /// <param name="time">Time needed to tween position</param>
-    private void moveButtonsToCenter(int number,float time)
+    private void moveButtonsToCenter(int number, float time)
     {
         _auraCoroutine = StartCoroutine(AuraCombinationOn(time));
         copyCombinationArray[number].transform.DOMoveX(combinationPanel.transform.position.x, time);//.OnComplete(()=> 
@@ -263,7 +265,7 @@ public class CombinationManager : MonoBehaviour {
     }
     public Vector3 GetScreenPosition(float offset)
     {
-        Vector3 screenPosition = new Vector3((Screen.width + offset)/2, Screen.height - 50, 0);
+        Vector3 screenPosition = new Vector3((Screen.width + offset) / 2, Screen.height - 50, 0);
         return screenPosition;
     }
 
@@ -289,7 +291,8 @@ public class CombinationManager : MonoBehaviour {
                 RanOutofTimeProcess();
                 //levelManager.GameOverPanel();
                 //levelManager.AddNemesisCount();
-                if(SIS.DBManager.GetPurchase("si_1up") > 0 && !levelManager._extraLifeUsed)
+                // SIS namespace removed
+                if (false) // if (SIS.DBManager.GetPurchase("si_1up") > 0 && !levelManager._extraLifeUsed)
                 {
                     //levelManager._extraLifeUsed = true;
                     //SetGameOn(false);
@@ -304,22 +307,13 @@ public class CombinationManager : MonoBehaviour {
                     //MoveButtonsOut();
                     StartCoroutine(FunctionLibrary.CallWithDelay(_guiManager.ShowContinuePanel, 2f));
                 }
-                else if (!adManager.adViewed && Rad_SaveManager.profile.adsSkipped <= levelManager.adsSkipped && !Rad_SaveManager.profile.noAds)
-                {
-                    //MoveButtonsOut();
-                    _guiManager.ShowAdPanel();
-                }
-                else if (!adManager.adViewed && Rad_SaveManager.profile.adsSkipped >= levelManager.adsSkipped && !Rad_SaveManager.profile.noAds)
-                {
-                    StartCoroutine(FunctionLibrary.CallWithDelay(adManager.ShowAdNoReward,1.5f));
-                }
                 else
                 {
+                    // Ads removed - go directly to game over
                     StartCoroutine(FunctionLibrary.CallWithDelay(levelManager.GameOverPanel, 1.5f));
-                    adManager.adViewed = false;
                 }
             }
-            if(kogiTimer >= levelManager.kogiSpawnTime)
+            if (kogiTimer >= levelManager.kogiSpawnTime)
             {
                 kogiTimer = 0;
                 bool _flip = (Random.value > 0.5f);
@@ -330,13 +324,13 @@ public class CombinationManager : MonoBehaviour {
             }
         }
 
-        if (levelManager.state == GameState.Running && Rad_SaveManager.profile.firstTimePlayed && timerSlider.value < 0.66f  && !_firstTimePressed)
+        if (levelManager.state == GameState.Running && Rad_SaveManager.profile.firstTimePlayed && timerSlider.value < 0.66f && !_firstTimePressed)
         {
             _firstTimePressed = true;
             string buttonColor = combinationArray[currentCombinationPosition].GetComponent<ColorButtonData>().buttonColor;
             for (int i = 0; i < uiButtons.Length; i++)
             {
-                if(uiButtons[i].GetComponent<ColorButtonData>().buttonColor == buttonColor)
+                if (uiButtons[i].GetComponent<ColorButtonData>().buttonColor == buttonColor)
                 {
                     uiButtons[i].GetComponent<Image>().DOFade(0.5f, 0.5f).OnComplete(() =>
                      {
@@ -360,7 +354,7 @@ public class CombinationManager : MonoBehaviour {
     {
 
         string buttonColor = xButton.GetComponent<ColorButtonData>().buttonColor;
-        if(_auraCoroutine != null)
+        if (_auraCoroutine != null)
         {
             StopCoroutine(_auraCoroutine);
         }
@@ -368,14 +362,14 @@ public class CombinationManager : MonoBehaviour {
         // Correct Combination, USER can continue.
         if (combinationArray[currentCombinationPosition].GetComponent<ColorButtonData>().buttonColor == buttonColor || _gemsPowerUp)
         {
-            audio.PlayOneShot(audioBongoClip, 1F); 
+            audio.PlayOneShot(audioBongoClip, 1F);
             copyCombinationArray[currentCombinationPosition].GetComponent<Image>().enabled = false;
-            
+
             currentCombinationPosition++;
             //moves the next button to the center of the panel.
             //if(currentCombinationPosition< combinationArray.Length) moveButtonsToCenter(currentCombinationPosition,0.5f);
             if (currentCombinationPosition < combinationArray.Length) moveGemsTopToMiddle(currentCombinationPosition, 0.5f);
-            
+
             // WINNING CONDITION <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
             if (currentCombinationPosition == combinationArray.Length)
             {
@@ -410,7 +404,7 @@ public class CombinationManager : MonoBehaviour {
 
                 }
                 //Debug.Log("COMBINATION LENGTH> " + combinationLength);
-                
+
             }
         }
         else  // WRONG combination, USER lose. <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
@@ -418,11 +412,12 @@ public class CombinationManager : MonoBehaviour {
 
             levelManager.AttackPlayer();
             DisableButtonsInteraction();
-            if(_playerManager.life > 0)
+            if (_playerManager.life > 0)
             {
                 StartCoroutine(LoadNextEnemy(0.1f));
             }
-            else {
+            else
+            {
                 ShowLoseText();
             }
 
@@ -439,7 +434,7 @@ public class CombinationManager : MonoBehaviour {
                 uiButtons[i].GetComponent<Image>().DOKill();
                 uiButtons[i].GetComponent<Image>().DOFade(1, 0);
             }
-            
+
 
         }
 
@@ -472,7 +467,7 @@ public class CombinationManager : MonoBehaviour {
         //combinationButtons.GetComponent<GUIAnimFREE>().m_MoveIn.Time = 0.5f;
         //combinationButtons.GetComponent<GUIAnimFREE>().MoveIn();
 
-        combinationButtons.transform.DOLocalMove(new Vector3(-2.5f,-540f,0f),0.7f);
+        combinationButtons.transform.DOLocalMove(new Vector3(-2.5f, -540f, 0f), 0.7f);
 
         //combinationButtons.transform.DOMoveY(100f, 1f);
         //combinationButtons.transform.DOMoveY(100f, 1f);
@@ -484,7 +479,7 @@ public class CombinationManager : MonoBehaviour {
     public void DisableButtonsInteraction()
     {
 
-        for (int i=0; i < 4; i++)
+        for (int i = 0; i < 4; i++)
         {
             uiButtons[i].GetComponent<Button>().interactable = false;
 
@@ -518,7 +513,7 @@ public class CombinationManager : MonoBehaviour {
         if (powerUpButton)
         {
             powerUpButton.GetComponent<Button>().interactable = true;
-            powerUpButton.GetComponent<Image>().DOFade(1,0);
+            powerUpButton.GetComponent<Image>().DOFade(1, 0);
         }
 
     }
@@ -526,13 +521,15 @@ public class CombinationManager : MonoBehaviour {
     {
         combinationButtons.SetActive(_value);
     }
-    
-    public void ShowWinText(){
+
+    public void ShowWinText()
+    {
         youWin_Text.gameObject.SetActive(true);
         AudioManager.Instance.Play_YouWin();
     }
 
-    public void ShowLoseText(){
+    public void ShowLoseText()
+    {
         youLose_Text.gameObject.SetActive(true);
         AudioManager.Instance.Play_YouLose();
     }
@@ -557,11 +554,12 @@ public class CombinationManager : MonoBehaviour {
 
 
 
-    IEnumerator LoadNextEnemy(float delay){
+    IEnumerator LoadNextEnemy(float delay)
+    {
 
         yield return new WaitForSeconds(delay);
         ResetGameButDontResetTime();
-        
+
         //Application.LoadLevel(Application.loadedLevel);
     }
 
@@ -576,7 +574,8 @@ public class CombinationManager : MonoBehaviour {
         ResetGameButDontResetTime();
     }
 
-    public void HideWinLoseText(){
+    public void HideWinLoseText()
+    {
         if (youLose_Text)
         {
             youLose_Text.gameObject.SetActive(false);

@@ -7,28 +7,32 @@
 	using PaperPlaneTools;
 	using UnityEngine.UI;
 
-	public class RateBoxDemoScript : MonoBehaviour 
+	public class RateBoxDemoScript : MonoBehaviour
 	{
 		public Text infoText;
 
-		void Update() {
-			infoText.text = GetDebugText ();
+		void Update()
+		{
+			infoText.text = GetDebugText();
 		}
-		public void OnButtonShow() {
-			RateBox.Instance.Show ();
+		public void OnButtonShow()
+		{
+			RateBox.Instance.Show();
 		}
-		public void OnButtonForceShow() {
-			RateBox.Instance.ForceShow ();
+		public void OnButtonForceShow()
+		{
+			RateBox.Instance.ForceShow();
 		}
 
-		private string GetDebugText() 
+		private string GetDebugText()
 		{
 			var epochStart = new System.DateTime(1970, 1, 1, 8, 0, 0, System.DateTimeKind.Utc);
-			int time =  (int) Math.Floor((System.DateTime.UtcNow - epochStart).TotalSeconds);	
+			int time = (int)Math.Floor((System.DateTime.UtcNow - epochStart).TotalSeconds);
 			var stat = RateBox.Instance.Statistics;
 			var conditions = RateBox.Instance.Conditions;
 
-			if (conditions == null) {
+			if (conditions == null)
+			{
 				return "RateBox.Instance.Conditions was not called";
 			}
 
@@ -50,19 +54,22 @@
 			value = stat.DialogShownAt + conditions.PostponeCooldownInSeconds - time;
 			res += ("Demonstartion cooldown: " + (value > 0 ? String.Format("<color=red>wait {0} sec.</color>", value) : "<color=green>OK</color>") + "\n");
 
-			// Check internet connection 
+			// Check internet connection - Network class is obsolete
+			res += ("Internet connection: <color=green>OK (check disabled)</color>\n");
+			/*
 			res += ("Internet connection: " + ((Network.player.ipAddress == "0.0.0.0") 
 				? (conditions.RequireInternetConnection ? "<color=red>Failed (no Internet)</color>" : "<color=green>OK (no Internet)</color>") 
 				: "<color=green>OK</color>"
 				) + "\n");
+			*/
 
 			// Check if 'Never Show' button (rejectButtonTitle) has been ever pressed
 			// If true, calling Show will be ignored unless new version of the application is detected or ClearStatistics is called
-			res += ("Dialog rejected: " + (stat.DialogIsRejected ? "<color=red>Failed (rejected)</color>" : "<color=green>OK (not rejected)</color>")+ "\n");
+			res += ("Dialog rejected: " + (stat.DialogIsRejected ? "<color=red>Failed (rejected)</color>" : "<color=green>OK (not rejected)</color>") + "\n");
 
 			// Check if 'Rate' button (rateButtonTitle) has been ever pressed
 			// If true, calling Show will be ignored unless new version of the application is detected or ClearStatistics is called
-			res += ("Rated: " + (stat.DialogIsRated ? "<color=red>Failed (already rated)</color>" : "<color=green>OK (not rated)</color>")+ "\n");
+			res += ("Rated: " + (stat.DialogIsRated ? "<color=red>Failed (already rated)</color>" : "<color=green>OK (not rated)</color>") + "\n");
 
 
 			//Session count
@@ -76,7 +83,7 @@
 			res += ("Url: " + RateBox.Instance.RateUrl + "\n");
 
 			return res;
-			
+
 
 		}
 	}

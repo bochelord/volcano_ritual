@@ -10,8 +10,9 @@ using UnityEngine.SceneManagement;
 /// </summary>
 /// 
 
-public enum GameState { Running,Paused}
-public class LevelManager : MonoBehaviour {
+public enum GameState { Running, Paused }
+public class LevelManager : MonoBehaviour
+{
 
     public GameObject enemy;
     public EnemyController enemyController;
@@ -70,7 +71,6 @@ public class LevelManager : MonoBehaviour {
     private PlayerManager _playerManager;
     private CombinationManager combinationManager;
     private Rad_GuiManager _guiManager;
-    private AdsManager adManager;
     private HealthBarControllerBoss healthBarController;
     private List<Transform> inactiveHUDTextList = new List<Transform>();
 
@@ -95,7 +95,6 @@ public class LevelManager : MonoBehaviour {
         combinationManager = FindObjectOfType<CombinationManager>();
         _playerManager = player.GetComponent<PlayerManager>();
         _guiManager = FindObjectOfType<Rad_GuiManager>();
-        adManager = FindObjectOfType<AdsManager>();
         healthBarController = FindObjectOfType<HealthBarControllerBoss>();
         _extraLifePurchased = Rad_SaveManager.profile.extraLife;
         _canvas = FindObjectOfType<Canvas>();
@@ -227,8 +226,8 @@ public class LevelManager : MonoBehaviour {
         AudioManager.Instance.Play_XintanaHit();
 
 
-
-        if (_playerManager.life <= 0 && SIS.DBManager.GetPurchase("si_1up") > 0 && !_extraLifeUsed)
+        // SIS namespace removed
+        if (_playerManager.life <= 0 && false) // && SIS.DBManager.GetPurchase("si_1up") > 0 && !_extraLifeUsed)
         {
 
             combinationManager.SetGameOn(false);
@@ -243,27 +242,12 @@ public class LevelManager : MonoBehaviour {
             //Continue or go to main menu
             AudioManager.Instance.Play_XintanaDeath();
             player.GetComponent<Animator>().SetInteger("AnimState", 4);
-            //AddNemesisCount();
-            if (!adManager.adViewed && Rad_SaveManager.profile.adsSkipped <= adsSkipped && !Rad_SaveManager.profile.noAds)
-            {
-                combinationManager.SetGameOn(false);
-                combinationManager.MoveButtonsOut();
-                combinationManager.DestroyCombination();
-                StartCoroutine(FunctionLibrary.CallWithDelay(_guiManager.ShowAdPanel, 2f));
-                //_guiManager.ShowAdPanel();
-            }
-            else if (!adManager.adViewed && Rad_SaveManager.profile.adsSkipped >= adsSkipped && !Rad_SaveManager.profile.noAds)
-            {
-                combinationManager.SetGameOn(false);
-                combinationManager.MoveButtonsOut();
-                combinationManager.DestroyCombination();
-                StartCoroutine(FunctionLibrary.CallWithDelay(adManager.ShowAdNoReward, 2f));
-            }
-            else
-            {
-                StartCoroutine(FunctionLibrary.CallWithDelay(GameOverPanel, 2.5f));
-                adManager.adViewed = false;
-            }
+            //AddNemesisCount()
+            // Ads removed - go directly to game over
+            combinationManager.SetGameOn(false);
+            combinationManager.MoveButtonsOut();
+            combinationManager.DestroyCombination();
+            StartCoroutine(FunctionLibrary.CallWithDelay(GameOverPanel, 2.5f));
         }
 
     }
@@ -316,7 +300,7 @@ public class LevelManager : MonoBehaviour {
 
         float _scoreMultiplier = (float)_playerManager.level / levelin;
 
-        if(_scoreMultiplier > 1)
+        if (_scoreMultiplier > 1)
         {
             _scoreMultiplier = 1;
         }
@@ -593,7 +577,7 @@ public class LevelManager : MonoBehaviour {
     public int GetCurrentEnemyLevel()
     {
         int _enemyLevel = _playerManager.level;
-        if(_playerManager.level > 2)
+        if (_playerManager.level > 2)
         {
             int _randomlevel = Random.Range(0, 2);
             _enemyLevel = _playerManager.level + _randomlevel;
@@ -648,7 +632,8 @@ public class LevelManager : MonoBehaviour {
         //Debug.Log("Extra lifes: " + Rad_SaveManager.profile.extraLifePurchased);
         if (Rad_SaveManager.profile.extraLifePurchased <= 0)
         {
-            SIS.DBManager.RemovePurchase("si_1up");
+            // SIS namespace removed
+            // SIS.DBManager.RemovePurchase("si_1up");
             //SIS.DBManager.RemovePurchaseUI("si_1up");
             Rad_SaveManager.profile.extraLife = false;
             _extraLifePurchased = false;
@@ -829,7 +814,7 @@ public class LevelManager : MonoBehaviour {
         posConverted = RectTransformUtility.WorldToScreenPoint(null, toTarget.transform.position);
         reward.transform.DOMove(posConverted, 0.5f, false).OnComplete(() =>
         {
-            
+
             coinsPooler.RemoveElement(reward.transform);
         });
         yield return null;
